@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FreshCart | Recipes</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter', Arial, Helvetica, sans-serif;
+    color:#152033;
+    background:#f5f7ff;
+}
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+.li-navbar{
+    width:100%;
+    height:86px;
+    background:#ffffff;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 28px;
+
+    border-bottom:1px solid #e3e7eb;
+
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+.logo{
+    color:#08752f;
+    font-size:25px;
+    font-weight:800;
+}
+
+.li-nav-links{
+    display:flex;
+    align-items:center;
+
+    gap:34px;
+
+    font-size:16px;
+    font-weight:600;
+
+    color:#152033;
+}
+
+.li-nav-links a{
+    color:#152033;
+    text-decoration:none;
+
+    padding-bottom:6px;
+}
+
+.li-nav-links a.active{
+    color:#00752f;
+    border-bottom:2px solid #00752f;
+}
+
+.li-nav-right{
+    display:flex;
+    align-items:center;
+    gap:22px;
+}
+
+.li-search-box{
+    width:300px;
+    height:50px;
+
+    background:#e5eeff;
+    border-radius:30px;
+
+    display:flex;
+    align-items:center;
+
+    padding:0 18px;
+}
+
+.li-search-box span{
+    font-size:22px;
+    color:#26372d;
+    margin-right:12px;
+}
+
+.li-search-box input{
+    width:100%;
+    border:none;
+    outline:none;
+    background:transparent;
+    font-size:14px;
+    font-family:inherit;
+}
+
+.li-icon-btn{
+    font-size:23px;
+    color:#344039;
+}
+
+.li-profile-btn{
+    width:38px;
+    height:38px;
+
+    border-radius:50%;
+
+    background:#00752f;
+    color:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:16px;
+    font-weight:bold;
+}
+
+
+/* =====================================================
+   RECIPE OF THE DAY HERO
+===================================================== */
+
+.recipes-page{
+    padding:36px 5.8% 60px;
+}
+
+.recipe-hero{
+    max-width:1260px;
+    margin:auto;
+
+    position:relative;
+
+    min-height:500px;
+
+    border-radius:26px;
+
+    overflow:hidden;
+
+    background:
+        linear-gradient(0deg, rgba(0,0,0,.7) 20%, rgba(0,0,0,0) 55%),
+        url("https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1400&auto=format&fit=crop");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+
+    padding:44px 48px;
+}
+
+.recipe-badge{
+    display:inline-flex;
+    align-self:flex-start;
+
+    background:#08752f;
+    color:#ffffff;
+
+    padding:9px 20px;
+
+    border-radius:20px;
+
+    font-size:13px;
+    font-weight:700;
+
+    letter-spacing:.5px;
+
+    margin-bottom:18px;
+}
+
+.recipe-hero h1{
+    color:#ffffff;
+
+    font-size:32px;
+    line-height:1.2;
+
+    font-weight:800;
+
+    max-width:640px;
+
+    margin-bottom:14px;
+}
+
+.recipe-hero p{
+    color:#e9edef;
+
+    font-size:16px;
+    line-height:1.55;
+
+    max-width:650px;
+
+    margin-bottom:28px;
+}
+
+.recipe-hero-buttons{
+    display:flex;
+
+    gap:14px;
+}
+
+.recipe-view-btn{
+    display:flex;
+    align-items:center;
+
+    gap:9px;
+
+    border:none;
+
+    background:#08752f;
+    color:#ffffff;
+
+    padding:15px 26px;
+
+    border-radius:10px;
+
+    font-size:15px;
+    font-weight:700;
+
+    font-family:inherit;
+
+    cursor:pointer;
+}
+
+.recipe-save-btn{
+    border:1.5px solid rgba(255,255,255,.7);
+
+    background:rgba(0,0,0,.25);
+    color:#ffffff;
+
+    padding:15px 26px;
+
+    border-radius:10px;
+
+    font-size:15px;
+    font-weight:700;
+
+    font-family:inherit;
+
+    cursor:pointer;
+}
+
+
+/* BROWSE SEASONAL INSPIRATION (NEW) */
+
+.seasonal-section{
+    max-width:1260px;
+    margin:50px auto 0;
+}
+
+.seasonal-header{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+
+    margin-bottom:26px;
+}
+
+.seasonal-header h2{
+    font-size:20px;
+    font-weight:700;
+
+    margin-bottom:5px;
+}
+
+.seasonal-header p{
+    font-size:15px;
+    color:#4c554e;
+}
+
+.seasonal-view-all{
+    color:#08752f;
+    font-size:15px;
+    font-weight:700;
+    text-decoration:none;
+
+    white-space:nowrap;
+}
+
+.seasonal-grid{
+    display:grid;
+
+    grid-template-columns:1.1fr 1fr 1fr;
+    grid-template-rows:1fr 1fr;
+
+    gap:20px;
+}
+
+.seasonal-card{
+    position:relative;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    min-height:200px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+}
+
+.seasonal-card.large{
+    grid-row:1 / 3;
+}
+
+.seasonal-card.wide{
+    grid-column:2 / 4;
+}
+
+.seasonal-card img{
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+}
+
+.seasonal-card::after{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:linear-gradient(0deg, rgba(0,0,0,.55), rgba(0,0,0,.05));
+}
+
+.seasonal-card h3{
+    position:relative;
+
+    z-index:2;
+
+    color:#ffffff;
+
+    font-size:20px;
+    font-weight:700;
+
+    line-height:1.3;
+}
+
+.seasonal-card.small h3, .seasonal-card.wide h3{
+    position:absolute;
+
+    left:20px;
+    bottom:16px;
+
+    font-size:17px;
+
+    text-align:left;
+}
+
+
+/* SHOP THE RECIPE (NEW) */
+
+.shop-recipe-section{
+    max-width:1260px;
+    margin:55px auto 0;
+}
+
+.shop-recipe-header{
+    display:flex;
+    align-items:flex-start;
+
+    gap:14px;
+
+    margin-bottom:26px;
+}
+
+.shop-recipe-icon{
+    font-size:26px;
+    color:#08752f;
+
+    line-height:1;
+}
+
+.shop-recipe-header h2{
+    font-size:20px;
+    font-weight:700;
+
+    margin-bottom:4px;
+}
+
+.shop-recipe-header p{
+    font-size:15px;
+    color:#4c554e;
+}
+
+.shop-recipe-grid{
+    display:grid;
+
+    grid-template-columns:1.6fr 1fr;
+
+    gap:24px;
+}
+
+.shop-recipe-card{
+    background:#ffffff;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+}
+
+.shop-recipe-image{
+    position:relative;
+
+    min-height:100%;
+}
+
+.shop-recipe-image img{
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    display:block;
+}
+
+.shop-recipe-time-badge{
+    position:absolute;
+
+    top:16px;
+    left:16px;
+
+    background:rgba(255,255,255,.92);
+    color:#152033;
+
+    font-size:13px;
+    font-weight:600;
+
+    padding:7px 14px;
+
+    border-radius:20px;
+}
+
+.shop-recipe-details{
+    padding:28px 26px;
+}
+
+.shop-recipe-details h3{
+    font-size:20px;
+    font-weight:700;
+
+    margin-bottom:10px;
+}
+
+.shop-recipe-details > p{
+    font-size:14px;
+    line-height:1.55;
+
+    color:#5c665f;
+
+    margin-bottom:22px;
+}
+
+.shop-recipe-details h4{
+    font-size:15px;
+    font-weight:700;
+
+    padding-bottom:10px;
+
+    border-bottom:1px solid #eaeaea;
+
+    margin-bottom:14px;
+}
+
+.ingredient-row{
+    display:flex;
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:14px;
+}
+
+.ingredient-icon{
+    width:34px;
+    height:34px;
+
+    flex-shrink:0;
+
+    background:#dcece1;
+    color:#08752f;
+
+    border-radius:9px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:16px;
+}
+
+.ingredient-name{
+    flex:1;
+
+    font-size:14px;
+}
+
+.ingredient-price{
+    font-size:14px;
+    font-weight:700;
+}
+
+.shop-recipe-total-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    margin-top:22px;
+}
+
+.shop-recipe-total-label{
+    font-size:14px;
+    color:#5c665f;
+}
+
+.shop-recipe-total-price{
+    display:block;
+
+    font-size:20px;
+    font-weight:800;
+    color:#08752f;
+}
+
+.add-all-btn{
+    display:flex;
+    align-items:center;
+
+    gap:9px;
+
+    border:none;
+
+    background:#08752f;
+    color:#ffffff;
+
+    padding:15px 22px;
+
+    border-radius:10px;
+
+    font-size:14px;
+    font-weight:700;
+
+    font-family:inherit;
+
+    cursor:pointer;
+}
+
+.other-recipes-list{
+    display:flex;
+    flex-direction:column;
+
+    gap:18px;
+}
+
+.other-recipe-card{
+    background:#ffffff;
+
+    border-radius:16px;
+
+    padding:16px;
+
+    display:flex;
+    align-items:center;
+
+    gap:16px;
+}
+
+.other-recipe-image{
+    width:66px;
+    height:66px;
+
+    flex-shrink:0;
+
+    border-radius:12px;
+
+    overflow:hidden;
+}
+
+.other-recipe-image img{
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    display:block;
+}
+
+.other-recipe-info h4{
+    font-size:15px;
+    font-weight:700;
+
+    margin-bottom:3px;
+}
+
+.other-recipe-info > span{
+    display:block;
+
+    font-size:13px;
+    color:#6b746e;
+
+    margin-bottom:5px;
+}
+
+.other-recipe-shop-link{
+    color:#08752f;
+    font-size:13px;
+    font-weight:700;
+    text-decoration:none;
+}
+
+
+/* MORE HEALTHY FAVORITES (NEW) */
+
+.favorites-section{
+    max-width:1260px;
+    margin:55px auto 0;
+}
+
+.favorites-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    flex-wrap:wrap;
+
+    gap:16px;
+
+    margin-bottom:26px;
+}
+
+.favorites-header h2{
+    font-size:20px;
+    font-weight:700;
+}
+
+.favorites-filters{
+    display:flex;
+
+    gap:10px;
+}
+
+.favorites-filter-btn{
+    border:none;
+
+    background:#eef1f5;
+    color:#152033;
+
+    padding:10px 20px;
+
+    border-radius:20px;
+
+    font-size:14px;
+    font-weight:600;
+
+    font-family:inherit;
+
+    cursor:pointer;
+}
+
+.favorites-filter-btn.active{
+    background:#08752f;
+    color:#ffffff;
+}
+
+.favorites-grid{
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:24px;
+}
+
+.favorite-card{
+    background:#ffffff;
+
+    border-radius:16px;
+
+    overflow:hidden;
+}
+
+.favorite-image{
+    position:relative;
+
+    width:100%;
+    height:190px;
+}
+
+.favorite-image img{
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    display:block;
+}
+
+.favorite-heart-btn{
+    position:absolute;
+
+    top:12px;
+    right:12px;
+
+    width:34px;
+    height:34px;
+
+    border-radius:50%;
+
+    background:rgba(0,0,0,.35);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    cursor:pointer;
+}
+
+.favorite-info{
+    padding:16px 18px 20px;
+}
+
+.favorite-tag{
+    display:block;
+
+    color:#08752f;
+    font-size:12px;
+    font-weight:700;
+
+    letter-spacing:.4px;
+
+    margin-bottom:6px;
+}
+
+.favorite-info h4{
+    font-size:16px;
+    font-weight:700;
+
+    margin-bottom:10px;
+}
+
+.favorite-meta{
+    display:flex;
+
+    gap:16px;
+
+    font-size:13px;
+    color:#6b746e;
+}
+
+.favorite-meta span{
+    display:flex;
+    align-items:center;
+
+    gap:5px;
+}
+
+
+/* FOOTER (NEW) */
+
+.recipe-footer{
+    background:#e5edff;
+
+    padding:0 4.7%;
+
+    color:#3e4942;
+
+    margin-top:55px;
+}
+
+.recipe-footer-content{
+    max-width:1240px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+        1.25fr
+        1fr
+        1fr
+        1.1fr;
+
+    gap:60px;
+
+    padding:55px 0 35px;
+}
+
+.recipe-footer-brand h2{
+    color:#152033;
+
+    font-size:21px;
+
+    margin-bottom:18px;
+}
+
+.recipe-footer-brand p{
+    font-size:14px;
+
+    line-height:1.45;
+
+    max-width:280px;
+}
+
+.recipe-footer-column h3{
+    font-size:16px;
+
+    font-weight:500;
+
+    color:#152033;
+
+    margin-bottom:20px;
+}
+
+.recipe-footer-column a{
+    display:block;
+
+    color:#465149;
+
+    text-decoration:none;
+
+    font-size:14px;
+
+    margin-bottom:15px;
+}
+
+.recipe-footer-newsletter p{
+    font-size:14px;
+
+    margin-bottom:16px;
+}
+
+.recipe-footer-form{
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+}
+
+.recipe-footer-form input{
+    width:228px;
+
+    height:40px;
+
+    border:none;
+
+    outline:none;
+
+    background:white;
+
+    border-radius:8px;
+
+    padding:0 13px;
+
+    font-size:14px;
+
+    font-family:inherit;
+}
+
+.recipe-footer-form button{
+    width:38px;
+    height:34px;
+
+    border:none;
+
+    border-radius:7px;
+
+    background:#00752f;
+
+    color:white;
+
+    font-size:21px;
+
+    cursor:pointer;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.recipe-footer-bottom{
+    max-width:1240px;
+
+    margin:auto;
+
+    border-top:1px solid #d1dbe5;
+
+    padding:34px 0;
+
+    text-align:center;
+
+    color:#3f4943;
+
+    font-size:14px;
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<header class="li-navbar">
+
+    <div class="logo">
+        FreshCart
+    </div>
+
+
+    <div class="nav-links">
+        <a href="index.html">Groceries</a>
+        <a href="deals.html">Deals</a>
+        <a href="recipes.html">Recipes</a>
+        <a href="history.html">History</a>
+    </div>
+
+
+
+
+    <div class="li-nav-right">
+
+        <div class="li-search-box">
+
+            <span>⌕</span>
+
+            <input
+                type="text"
+                placeholder="Search for groceries..."
+            >
+
+        </div>
+
+
+        <div class="li-icon-btn">
+            🛒
+        </div>
+
+
+        <div class="li-profile-btn">
+            👤
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<section class="recipes-page">
+
+
+    <div class="recipe-hero">
+
+        <span class="recipe-badge">
+            RECIPE OF THE DAY
+        </span>
+
+        <h1>
+            Autumn Harvest Buddha Bowl with Maple Tahini
+        </h1>
+
+        <p>
+            A nutrient-dense masterpiece featuring roasted seasonal
+            roots, crisp greens, and a zesty homemade dressing that
+            brings it all together.
+        </p>
+
+
+        <div class="recipe-hero-buttons">
+
+            <button class="recipe-view-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 4h6a2 2 0 0 1 2 2v14a1.5 1.5 0 0 0-1.5-1.5H2z"/>
+                    <path d="M22 4h-6a2 2 0 0 0-2 2v14a1.5 1.5 0 0 1 1.5-1.5H22z"/>
+                </svg>
+                View Recipe
+            </button>
+
+            <button class="recipe-save-btn">
+                Save to Favorites
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- BROWSE SEASONAL INSPIRATION (NEW) -->
+
+    <section class="seasonal-section">
+
+        <div class="seasonal-header">
+
+            <div>
+                <h2>Browse Seasonal Inspiration</h2>
+                <p>Fresh picks based on what's growing right now.</p>
+            </div>
+
+            <a href="#" class="seasonal-view-all">View All Categories →</a>
+
+        </div>
+
+
+        <div class="seasonal-grid">
+
+            <div class="seasonal-card large">
+                <img src="Summer Salads.png" alt="Summer Salads">
+                <h3>Summer<br>Salads</h3>
+            </div>
+
+            <div class="seasonal-card wide">
+                <img src="Smoothies.png" alt="Healthy Smoothies">
+                <h3>Healthy Smoothies</h3>
+            </div>
+
+            <div class="seasonal-card small">
+                <img src="Quick 15 Min Meals.png" alt="15 Min Meals">
+                <h3>15 Min Meals</h3>
+            </div>
+
+            <div class="seasonal-card small">
+                <img src="Vegan Delights.png" alt="Vegan Picks">
+                <h3>Vegan Picks</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- SHOP THE RECIPE (NEW) -->
+
+    <section class="shop-recipe-section">
+
+        <div class="shop-recipe-header">
+
+            <span class="shop-recipe-icon">🛒</span>
+
+            <div>
+                <h2>Shop the Recipe</h2>
+                <p>Add everything you need to your cart with one click.</p>
+            </div>
+
+        </div>
+
+
+        <div class="shop-recipe-grid">
+
+            <div class="shop-recipe-card">
+
+                <div class="shop-recipe-image">
+                    <span class="shop-recipe-time-badge">25 Mins • 4 Servings</span>
+                    <img src="One-Pan Lemon Garlic Salmon.png" alt="One-Pan Lemon Garlic Salmon">
+                </div>
+
+                <div class="shop-recipe-details">
+
+                    <h3>One-Pan Lemon Garlic Salmon</h3>
+
+                    <p>
+                        Simple, elegant, and packed with Omega-3s.
+                        A weeknight favorite that feels like a
+                        weekend treat.
+                    </p>
+
+                    <h4>Required Ingredients</h4>
+
+                    <div class="ingredient-row">
+                        <span class="ingredient-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#08752f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 12c3-4 7-6 11-6 4 0 7 2 9 4-2 2-5 4-9 4-4 0-8-2-11-6z"/>
+                                <circle cx="16" cy="10" r=".5" fill="#08752f"/>
+                                <path d="M14 16c2 1 4 3 4 5"/>
+                            </svg>
+                        </span>
+                        <span class="ingredient-name">Atlantic Salmon Fillets (2pk)</span>
+                        <span class="ingredient-price">$14.99</span>
+                    </div>
+
+                    <div class="ingredient-row">
+                        <span class="ingredient-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#08752f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <ellipse cx="12" cy="12" rx="8" ry="6" transform="rotate(20 12 12)"/>
+                                <path d="M9 9c1-1 5-1 6 0"/>
+                            </svg>
+                        </span>
+                        <span class="ingredient-name">Organic Lemon (1 unit)</span>
+                        <span class="ingredient-price">$0.89</span>
+                    </div>
+
+                    <div class="ingredient-row">
+                        <span class="ingredient-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#08752f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22V10"/>
+                                <path d="M12 14c-3 0-6-2-6-6 4 0 6 2 6 6z"/>
+                                <path d="M12 10c3 0 6-2 6-6-4 0-6 2-6 6z"/>
+                                <path d="M12 18c-2 0-4-1-4-4 3 0 4 1 4 4z"/>
+                            </svg>
+                        </span>
+                        <span class="ingredient-name">Fresh Bunch Dill</span>
+                        <span class="ingredient-price">$2.49</span>
+                    </div>
+
+
+                    <div class="shop-recipe-total-row">
+
+                        <div>
+                            <span class="shop-recipe-total-label">Total Ingredients</span>
+                            <strong class="shop-recipe-total-price">$22.36</strong>
+                        </div>
+
+                        <button class="add-all-btn">
+                            🛒 Add All to Cart
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="other-recipes-list">
+
+                <div class="other-recipe-card">
+
+                    <div class="other-recipe-image">
+                        <img src="Avocado Quinoa Power Bowl.png" alt="Avocado Quinoa Power Bowl">
+                    </div>
+
+                    <div class="other-recipe-info">
+                        <h4>Avocado Quinoa Power Bowl</h4>
+                        <span>$18.50 for ingredients</span>
+                        <a href="#" class="other-recipe-shop-link">Shop Items →</a>
+                    </div>
+
+                </div>
+
+
+                <div class="other-recipe-card">
+
+                    <div class="other-recipe-image">
+                        <img src="Sheet Pan Pizza.png" alt="Sheet-Pan Margherita Pizza">
+                    </div>
+
+                    <div class="other-recipe-info">
+                        <h4>Sheet-Pan Margherita Pizza</h4>
+                        <span>$12.90 for ingredients</span>
+                        <a href="#" class="other-recipe-shop-link">Shop Items →</a>
+                    </div>
+
+                </div>
+
+
+                <div class="other-recipe-card">
+
+                    <div class="other-recipe-image">
+                        <img src="Classic Beef & Broccoli Stir Fry.png" alt="Classic Beef & Broccoli Stir Fry">
+                    </div>
+
+                    <div class="other-recipe-info">
+                        <h4>Classic Beef &amp; Broccoli Stir Fry</h4>
+                        <span>$24.15 for ingredients</span>
+                        <a href="#" class="other-recipe-shop-link">Shop Items →</a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- MORE HEALTHY FAVORITES (NEW) -->
+
+    <section class="favorites-section">
+
+        <div class="favorites-header">
+
+            <h2>More Healthy Favorites</h2>
+
+            <div class="favorites-filters">
+                <button class="favorites-filter-btn active">All</button>
+                <button class="favorites-filter-btn">Vegetarian</button>
+                <button class="favorites-filter-btn">High Protein</button>
+                <button class="favorites-filter-btn">Gluten Free</button>
+            </div>
+
+        </div>
+
+
+        <div class="favorites-grid">
+
+            <div class="favorite-card">
+
+                <div class="favorite-image">
+                    <img src="Berry Oatmeal.png" alt="Overnight Berry Oats">
+                    <span class="favorite-heart-btn">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+                            <path d="M12 21s-7.5-4.7-10-9.3C.5 8 2.2 4 6.2 4c2 0 3.8 1.2 5.8 3.5C14 5.2 15.8 4 17.8 4c4 0 5.7 4 4.2 7.7C19.5 16.3 12 21 12 21z"/>
+                        </svg>
+                    </span>
+                </div>
+
+                <div class="favorite-info">
+                    <span class="favorite-tag">BREAKFAST</span>
+                    <h4>Overnight Berry Oats</h4>
+                    <div class="favorite-meta">
+                        <span>⏱ 10m</span>
+                        <span>🔥 240 cal</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="favorite-card">
+
+                <div class="favorite-image">
+                    <img src="Grilled Chicken.png"
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+                            <path d="M12 21s-7.5-4.7-10-9.3C.5 8 2.2 4 6.2 4c2 0 3.8 1.2 5.8 3.5C14 5.2 15.8 4 17.8 4c4 0 5.7 4 4.2 7.7C19.5 16.3 12 21 12 21z"/>
+                        </svg>
+                    </span>
+                </div>
+
+                <div class="favorite-info">
+                    <span class="favorite-tag">DINNER</span>
+                    <h4>Lemon Herb Chicken</h4>
+                    <div class="favorite-meta">
+                        <span>⏱ 30m</span>
+                        <span>🔥 410 cal</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="favorite-card">
+
+                <div class="favorite-image">
+                    <img src="Salmon Poke.png" alt="Fresh Salmon Poke Bowl">
+                    <span class="favorite-heart-btn">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+                            <path d="M12 21s-7.5-4.7-10-9.3C.5 8 2.2 4 6.2 4c2 0 3.8 1.2 5.8 3.5C14 5.2 15.8 4 17.8 4c4 0 5.7 4 4.2 7.7C19.5 16.3 12 21 12 21z"/>
+                        </svg>
+                    </span>
+                </div>
+
+                <div class="favorite-info">
+                    <span class="favorite-tag">LUNCH</span>
+                    <h4>Fresh Salmon Poke Bowl</h4>
+                    <div class="favorite-meta">
+                        <span>⏱ 20m</span>
+                        <span>🔥 520 cal</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="favorite-card">
+
+                <div class="favorite-image">
+                    <img src="Roasted Tomato Basil.png" alt="Roasted Tomato Basil">
+                    <span class="favorite-heart-btn">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+                            <path d="M12 21s-7.5-4.7-10-9.3C.5 8 2.2 4 6.2 4c2 0 3.8 1.2 5.8 3.5C14 5.2 15.8 4 17.8 4c4 0 5.7 4 4.2 7.7C19.5 16.3 12 21 12 21z"/>
+                        </svg>
+                    </span>
+                </div>
+
+                <div class="favorite-info">
+                    <span class="favorite-tag">LUNCH</span>
+                    <h4>Roasted Tomato Basil</h4>
+                    <div class="favorite-meta">
+                        <span>⏱ 45m</span>
+                        <span>🔥 180 cal</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</section>
+
+
+
+<!-- FOOTER (NEW) -->
+
+<footer class="recipe-footer">
+
+
+    <div class="recipe-footer-content">
+
+
+        <div class="recipe-footer-brand">
+
+            <h2>FreshCart</h2>
+
+            <p>
+                Delivering the freshest groceries from
+                local farms to your home in record time.
+                Quality you can taste.
+            </p>
+
+        </div>
+
+
+
+        <div class="recipe-footer-column">
+
+            <h3>Company</h3>
+
+            <a href="#">About Us</a>
+            <a href="#">Careers</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+
+        </div>
+
+
+
+        <div class="recipe-footer-column">
+
+            <h3>Support</h3>
+
+            <a href="#">FAQ</a>
+            <a href="#">Contact</a>
+            <a href="#">Delivery Areas</a>
+            <a href="#">Refund Policy</a>
+
+        </div>
+
+
+
+        <div class="recipe-footer-column recipe-footer-newsletter">
+
+            <h3>Newsletter</h3>
+
+            <p>Subscribe for fresh deals and recipes!</p>
+
+            <form class="recipe-footer-form" id="recipeFooterForm">
+
+                <input type="email" placeholder="Email">
+
+                <button type="submit">➤</button>
+
+            </form>
+
+        </div>
+
+
+    </div>
+
+
+
+    <div class="recipe-footer-bottom">
+        © 2024 FreshCart Delivery. All rights reserved.
+    </div>
+
+
+</footer>
+
+
+<script>
+
+document.querySelectorAll(".favorites-filter-btn").forEach(function(btn){
+
+    btn.addEventListener("click", function(){
+
+        document.querySelectorAll(".favorites-filter-btn").forEach(function(b){
+            b.classList.remove("active");
+        });
+
+        btn.classList.add("active");
+
+    });
+
+});
+
+
+document.querySelectorAll(".favorite-heart-btn").forEach(function(btn){
+
+    btn.addEventListener("click", function(){
+
+        btn.classList.toggle("active");
+
+        const path = btn.querySelector("path");
+
+        if(btn.classList.contains("active")){
+            path.setAttribute("fill", "#e11d3f");
+            path.setAttribute("stroke", "#e11d3f");
+        } else {
+            path.setAttribute("fill", "none");
+            path.setAttribute("stroke", "#ffffff");
+        }
+
+    });
+
+});
+
+
+const recipeFooterForm = document.getElementById("recipeFooterForm");
+
+if(recipeFooterForm){
+
+    recipeFooterForm.addEventListener("submit", function(event){
+
+        event.preventDefault();
+
+        alert("Thank you for subscribing!");
+
+    });
+
+}
+
+</script>
+
+
+</body>
+</html>

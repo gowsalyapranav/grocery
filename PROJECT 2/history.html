@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FreshCart | Order History</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter', Arial, Helvetica, sans-serif;
+    color:#152033;
+    background:#f5f7ff;
+}
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+.li-navbar{
+    width:100%;
+    height:86px;
+    background:#ffffff;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 28px;
+
+    border-bottom:1px solid #e3e7eb;
+
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+.logo{
+    color:#08752f;
+    font-size:25px;
+    font-weight:800;
+}
+
+.li-nav-links{
+    display:flex;
+    align-items:center;
+
+    gap:34px;
+
+    font-size:16px;
+    font-weight:600;
+
+    color:#152033;
+}
+
+.li-nav-links a{
+    color:#152033;
+    text-decoration:none;
+
+    padding-bottom:6px;
+}
+
+.li-nav-links a.active{
+    color:#00752f;
+    border-bottom:2px solid #00752f;
+}
+
+.li-nav-right{
+    display:flex;
+    align-items:center;
+    gap:22px;
+}
+
+.li-search-box{
+    width:300px;
+    height:50px;
+
+    background:#e5eeff;
+    border-radius:30px;
+
+    display:flex;
+    align-items:center;
+
+    padding:0 18px;
+}
+
+.li-search-box span{
+    font-size:22px;
+    color:#26372d;
+    margin-right:12px;
+}
+
+.li-search-box input{
+    width:100%;
+    border:none;
+    outline:none;
+    background:transparent;
+    font-size:14px;
+    font-family:inherit;
+}
+
+.li-icon-btn{
+    font-size:23px;
+    color:#344039;
+}
+
+.li-profile-btn{
+    width:38px;
+    height:38px;
+
+    border-radius:50%;
+
+    background:#00752f;
+    color:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:16px;
+    font-weight:bold;
+}
+
+
+/* =====================================================
+   ORDERS PAGE
+===================================================== */
+
+.orders-page{
+    max-width:1260px;
+    margin:auto;
+
+    padding:36px 5.8% 70px;
+}
+
+.orders-header{
+    margin-bottom:28px;
+}
+
+.orders-header h1{
+    font-size:28px;
+    font-weight:800;
+
+    margin-bottom:6px;
+}
+
+.orders-header p{
+    font-size:15px;
+    color:#4c554e;
+}
+
+.orders-filters{
+    display:flex;
+
+    gap:10px;
+
+    margin-bottom:26px;
+}
+
+.orders-filter-btn{
+    border:none;
+
+    background:#eef1f5;
+    color:#152033;
+
+    padding:11px 22px;
+
+    border-radius:20px;
+
+    font-size:14px;
+    font-weight:600;
+
+    font-family:inherit;
+
+    cursor:pointer;
+}
+
+.orders-filter-btn.active{
+    background:#08752f;
+    color:#ffffff;
+}
+
+.orders-layout{
+    display:grid;
+
+    grid-template-columns:1fr 1.15fr;
+
+    gap:24px;
+
+    align-items:start;
+}
+
+
+/* ORDER LIST */
+
+.orders-list{
+    display:flex;
+    flex-direction:column;
+
+    gap:16px;
+}
+
+.order-card{
+    background:#ffffff;
+
+    border-radius:16px;
+
+    padding:20px 22px;
+
+    border:2px solid transparent;
+
+    cursor:pointer;
+}
+
+.order-card.selected{
+    border-color:#08752f;
+}
+
+.order-card-top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+
+    margin-bottom:14px;
+}
+
+.order-id{
+    display:block;
+
+    color:#08752f;
+    font-size:16px;
+    font-weight:700;
+
+    margin-bottom:4px;
+}
+
+.order-card-top > div > span.order-date{
+    font-size:13px;
+    color:#6b746e;
+}
+
+.order-status{
+    font-size:12px;
+    font-weight:700;
+
+    padding:6px 14px;
+
+    border-radius:20px;
+
+    white-space:nowrap;
+}
+
+.order-status.transit{
+    background:#dcf3e2;
+    color:#08752f;
+}
+
+.order-status.delivered{
+    background:#eef1f5;
+    color:#5c665f;
+}
+
+.order-card-bottom{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.order-items-count{
+    font-size:13px;
+    color:#6b746e;
+
+    margin-bottom:4px;
+}
+
+.order-total{
+    font-size:19px;
+    font-weight:800;
+}
+
+.reorder-btn{
+    border:none;
+
+    background:#08752f;
+    color:#ffffff;
+
+    padding:11px 22px;
+
+    border-radius:10px;
+
+    font-size:14px;
+    font-weight:700;
+
+    font-family:inherit;
+
+    cursor:pointer;
+}
+
+.reorder-btn.outline{
+    border:1.5px solid #08752f;
+    background:#ffffff;
+    color:#08752f;
+}
+
+
+/* ORDER DETAILS PANEL */
+
+.order-details-panel{
+    background:#eef1ff;
+
+    border-radius:18px;
+
+    padding:30px 32px;
+}
+
+.order-details-header{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+
+    padding-bottom:22px;
+
+    border-bottom:1px solid #d7dced;
+
+    margin-bottom:22px;
+}
+
+.order-details-header h2{
+    font-size:21px;
+    font-weight:800;
+
+    margin-bottom:6px;
+}
+
+.order-details-header p{
+    font-size:14px;
+    color:#5c665f;
+}
+
+.invoice-link{
+    display:flex;
+    align-items:center;
+
+    gap:7px;
+
+    color:#08752f;
+    font-size:14px;
+    font-weight:700;
+    text-decoration:none;
+
+    white-space:nowrap;
+}
+
+.order-progress{
+    margin-bottom:26px;
+}
+
+.order-progress-labels{
+    display:flex;
+    justify-content:space-between;
+
+    font-size:13px;
+    font-weight:700;
+
+    margin-bottom:10px;
+}
+
+.order-progress-labels span:nth-child(1),
+.order-progress-labels span:nth-child(2){
+    color:#08752f;
+}
+
+.order-progress-labels span:nth-child(3){
+    color:#8a938c;
+}
+
+.order-progress-bar{
+    width:100%;
+    height:6px;
+
+    background:#d7dced;
+
+    border-radius:6px;
+
+    overflow:hidden;
+}
+
+.order-progress-fill{
+    width:65%;
+    height:100%;
+
+    background:#08752f;
+}
+
+.order-items-title{
+    font-size:13px;
+    font-weight:700;
+
+    color:#5c665f;
+
+    letter-spacing:.4px;
+
+    margin-bottom:16px;
+}
+
+.order-item-row{
+    display:flex;
+    align-items:center;
+
+    gap:14px;
+
+    margin-bottom:18px;
+}
+
+.order-item-image{
+    width:58px;
+    height:58px;
+
+    border-radius:10px;
+
+    overflow:hidden;
+
+    flex-shrink:0;
+}
+
+.order-item-image img{
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    display:block;
+}
+
+.order-item-info{
+    flex:1;
+}
+
+.order-item-info h4{
+    font-size:15px;
+    font-weight:700;
+
+    margin-bottom:3px;
+}
+
+.order-item-info span{
+    font-size:13px;
+    color:#6b746e;
+}
+
+.order-item-price{
+    font-size:15px;
+    font-weight:700;
+}
+
+.order-summary{
+    background:#ffffff;
+
+    border-radius:14px;
+
+    padding:20px 22px;
+
+    margin:22px 0;
+}
+
+.order-summary-row{
+    display:flex;
+    justify-content:space-between;
+
+    font-size:14px;
+    color:#465149;
+
+    margin-bottom:12px;
+}
+
+.order-summary-row:last-of-type{
+    margin-bottom:0;
+}
+
+.order-total-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding-top:16px;
+
+    margin-top:16px;
+
+    border-top:1px solid #e6e9f2;
+}
+
+.order-total-row span:first-child{
+    font-size:17px;
+    font-weight:800;
+}
+
+.order-total-row span:last-child{
+    font-size:19px;
+    font-weight:800;
+    color:#08752f;
+}
+
+.delivery-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    gap:16px;
+
+    flex-wrap:wrap;
+}
+
+.delivery-address{
+    display:flex;
+    align-items:center;
+
+    gap:12px;
+}
+
+.delivery-pin{
+    width:38px;
+    height:38px;
+
+    flex-shrink:0;
+
+    background:#08752f;
+    color:#ffffff;
+
+    border-radius:50%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.delivery-address h5{
+    font-size:14px;
+    font-weight:700;
+
+    margin-bottom:2px;
+}
+
+.delivery-address span{
+    font-size:13px;
+    color:#5c665f;
+}
+
+.track-order-btn{
+    border:none;
+
+    background:#08752f;
+    color:#ffffff;
+
+    padding:15px 28px;
+
+    border-radius:10px;
+
+    font-size:15px;
+    font-weight:700;
+
+    font-family:inherit;
+
+    cursor:pointer;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.history-footer{
+    background:#e5edff;
+
+    padding:0 4.7%;
+
+    color:#3e4942;
+}
+
+.history-footer-content{
+    max-width:1240px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+        1.25fr
+        1fr
+        1fr
+        1.1fr;
+
+    gap:60px;
+
+    padding:55px 0 35px;
+}
+
+.history-footer-brand h2{
+    color:#152033;
+
+    font-size:21px;
+
+    margin-bottom:18px;
+}
+
+.history-footer-brand p{
+    font-size:14px;
+
+    line-height:1.45;
+
+    max-width:280px;
+}
+
+.history-footer-column h3{
+    font-size:16px;
+
+    font-weight:500;
+
+    color:#152033;
+
+    margin-bottom:20px;
+}
+
+.history-footer-column a{
+    display:block;
+
+    color:#465149;
+
+    text-decoration:none;
+
+    font-size:14px;
+
+    margin-bottom:15px;
+}
+
+.history-footer-newsletter p{
+    font-size:14px;
+
+    margin-bottom:16px;
+}
+
+.history-footer-form{
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+}
+
+.history-footer-form input{
+    width:228px;
+
+    height:40px;
+
+    border:none;
+
+    outline:none;
+
+    background:white;
+
+    border-radius:8px;
+
+    padding:0 13px;
+
+    font-size:14px;
+
+    font-family:inherit;
+}
+
+.history-footer-form button{
+    width:38px;
+    height:34px;
+
+    border:none;
+
+    border-radius:7px;
+
+    background:#00752f;
+
+    color:white;
+
+    font-size:21px;
+
+    cursor:pointer;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.history-footer-bottom{
+    max-width:1240px;
+
+    margin:auto;
+
+    border-top:1px solid #d1dbe5;
+
+    padding:34px 0;
+
+    text-align:center;
+
+    color:#3f4943;
+
+    font-size:14px;
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<header class="li-navbar">
+
+    <div class="logo">
+        FreshCart
+    </div>
+
+
+    <div class="nav-links">
+        <a href="index.html">Groceries</a>
+        <a href="deals.html">Deals</a>
+        <a href="recipes.html">Recipes</a>
+        <a href="history.html">History</a>
+    </div>
+
+
+
+
+    <div class="li-nav-right">
+
+        <div class="li-search-box">
+
+            <span>⌕</span>
+
+            <input
+                type="text"
+                placeholder="Search for groceries..."
+            >
+
+        </div>
+
+
+        <div class="li-icon-btn">
+            🛒
+        </div>
+
+
+        <div class="li-profile-btn">
+            👤
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<section class="orders-page">
+
+
+    <div class="orders-header">
+        <h1>Your Orders</h1>
+        <p>Manage and track your previous grocery orders from FreshCart.</p>
+    </div>
+
+
+    <div class="orders-filters">
+        <button class="orders-filter-btn active">All Orders</button>
+        <button class="orders-filter-btn">In Transit</button>
+        <button class="orders-filter-btn">Delivered</button>
+    </div>
+
+
+
+    <div class="orders-layout">
+
+
+        <!-- ORDER LIST -->
+
+        <div class="orders-list">
+
+            <div class="order-card selected" data-order="1">
+
+                <div class="order-card-top">
+                    <div>
+                        <span class="order-id">Order #FC-99821</span>
+                        <span class="order-date">Placed on Oct 24, 2024</span>
+                    </div>
+                    <span class="order-status transit">IN TRANSIT</span>
+                </div>
+
+                <div class="order-card-bottom">
+                    <div>
+                        <div class="order-items-count">4 Items</div>
+                        <div class="order-total">₹1,450.00</div>
+                    </div>
+                    <button class="reorder-btn">Reorder</button>
+                </div>
+
+            </div>
+
+
+            <div class="order-card" data-order="2">
+
+                <div class="order-card-top">
+                    <div>
+                        <span class="order-id">Order #FC-82731</span>
+                        <span class="order-date">Placed on Oct 18, 2024</span>
+                    </div>
+                    <span class="order-status delivered">DELIVERED</span>
+                </div>
+
+                <div class="order-card-bottom">
+                    <div>
+                        <div class="order-items-count">8 Items</div>
+                        <div class="order-total">₹2,840.50</div>
+                    </div>
+                    <button class="reorder-btn outline">Reorder</button>
+                </div>
+
+            </div>
+
+
+            <div class="order-card" data-order="3">
+
+                <div class="order-card-top">
+                    <div>
+                        <span class="order-id">Order #FC-71239</span>
+                        <span class="order-date">Placed on Oct 12, 2024</span>
+                    </div>
+                    <span class="order-status delivered">DELIVERED</span>
+                </div>
+
+                <div class="order-card-bottom">
+                    <div>
+                        <div class="order-items-count">12 Items</div>
+                        <div class="order-total">₹4,120.00</div>
+                    </div>
+                    <button class="reorder-btn outline">Reorder</button>
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ORDER DETAILS -->
+
+        <div class="order-details-panel">
+
+            <div class="order-details-header">
+
+                <div>
+                    <h2>Order Details</h2>
+                    <p>Estimated Delivery: Today, 6:00 PM</p>
+                </div>
+
+                <a href="#" class="invoice-link">
+                    ⬇ Invoice
+                </a>
+
+            </div>
+
+
+            <div class="order-progress">
+
+                <div class="order-progress-labels">
+                    <span>Order Processed</span>
+                    <span>In Transit</span>
+                    <span>Delivered</span>
+                </div>
+
+                <div class="order-progress-bar">
+                    <div class="order-progress-fill"></div>
+                </div>
+
+            </div>
+
+
+            <div class="order-items-title">ITEMS IN ORDER</div>
+
+            <div class="order-item-row">
+                <div class="order-item-image">
+                    <img src="https://images.unsplash.com/photo-1447175008436-054170c2e979?q=80&w=200&auto=format&fit=crop" alt="Fresh Organic Carrots">
+                </div>
+                <div class="order-item-info">
+                    <h4>Fresh Organic Carrots</h4>
+                    <span>1kg • ₹120.00</span>
+                </div>
+                <div class="order-item-price">₹120.00</div>
+            </div>
+
+            <div class="order-item-row">
+                <div class="order-item-image">
+                    <img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?q=80&w=200&auto=format&fit=crop" alt="Premium Cavendish Bananas">
+                </div>
+                <div class="order-item-info">
+                    <h4>Premium Cavendish Bananas</h4>
+                    <span>6 pcs • ₹80.00</span>
+                </div>
+                <div class="order-item-price">₹80.00</div>
+            </div>
+
+            <div class="order-item-row">
+                <div class="order-item-image">
+                    <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?q=80&w=200&auto=format&fit=crop" alt="Farm Fresh Whole Milk">
+                </div>
+                <div class="order-item-info">
+                    <h4>Farm Fresh Whole Milk</h4>
+                    <span>2 x 1L • ₹140.00</span>
+                </div>
+                <div class="order-item-price">₹280.00</div>
+            </div>
+
+
+            <div class="order-summary">
+
+                <div class="order-summary-row">
+                    <span>Subtotal</span>
+                    <span>₹480.00</span>
+                </div>
+
+                <div class="order-summary-row">
+                    <span>Delivery Fee</span>
+                    <span>₹40.00</span>
+                </div>
+
+                <div class="order-summary-row">
+                    <span>Taxes &amp; Charges</span>
+                    <span>₹24.50</span>
+                </div>
+
+                <div class="order-total-row">
+                    <span>Order Total</span>
+                    <span>₹544.50</span>
+                </div>
+
+            </div>
+
+
+            <div class="delivery-row">
+
+                <div class="delivery-address">
+
+                    <span class="delivery-pin">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                    </span>
+
+                    <div>
+                        <h5>Delivery Address</h5>
+                        <span>Suite 402, Green Valley Apartments, Mumbai</span>
+                    </div>
+
+                </div>
+
+                <button class="track-order-btn">Track Order</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- FOOTER -->
+
+<footer class="history-footer">
+
+
+    <div class="history-footer-content">
+
+
+        <div class="history-footer-brand">
+
+            <h2>FreshCart</h2>
+
+            <p>
+                Delivering the freshest groceries from
+                local farms to your home in record time.
+                Quality you can taste.
+            </p>
+
+        </div>
+
+
+
+        <div class="history-footer-column">
+
+            <h3>Company</h3>
+
+            <a href="#">About Us</a>
+            <a href="#">Careers</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+
+        </div>
+
+
+
+        <div class="history-footer-column">
+
+            <h3>Support</h3>
+
+            <a href="#">FAQ</a>
+            <a href="#">Contact</a>
+            <a href="#">Delivery Areas</a>
+            <a href="#">Refund Policy</a>
+
+        </div>
+
+
+
+        <div class="history-footer-column history-footer-newsletter">
+
+            <h3>Newsletter</h3>
+
+            <p>Subscribe for fresh deals and recipes!</p>
+
+            <form class="history-footer-form" id="historyFooterForm">
+
+                <input type="email" placeholder="Email">
+
+                <button type="submit">➤</button>
+
+            </form>
+
+        </div>
+
+
+    </div>
+
+
+
+    <div class="history-footer-bottom">
+        © 2024 FreshCart Delivery. All rights reserved.
+    </div>
+
+
+</footer>
+
+
+<script>
+
+document.querySelectorAll(".orders-filter-btn").forEach(function(btn){
+
+    btn.addEventListener("click", function(){
+
+        document.querySelectorAll(".orders-filter-btn").forEach(function(b){
+            b.classList.remove("active");
+        });
+
+        btn.classList.add("active");
+
+    });
+
+});
+
+
+document.querySelectorAll(".order-card").forEach(function(card){
+
+    card.addEventListener("click", function(){
+
+        document.querySelectorAll(".order-card").forEach(function(c){
+            c.classList.remove("selected");
+        });
+
+        card.classList.add("selected");
+
+    });
+
+});
+
+
+const historyFooterForm = document.getElementById("historyFooterForm");
+
+if(historyFooterForm){
+
+    historyFooterForm.addEventListener("submit", function(event){
+
+        event.preventDefault();
+
+        alert("Thank you for subscribing!");
+
+    });
+
+}
+
+</script>
+
+
+</body>
+</html>
